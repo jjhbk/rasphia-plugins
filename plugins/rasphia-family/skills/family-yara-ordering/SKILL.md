@@ -35,8 +35,8 @@ Each kind of request goes to one chat. If another chat already has a kind, switc
 ## Optional extras, offered once at the end
 - Swiggy: Food (https://mcp.swiggy.com/food; in ChatGPT https://chatgpt.com/plugins/plugin_asdk_app_6a3de8146ae4819186b6799a5d907074) and Instamart (https://mcp.swiggy.com/im; in ChatGPT https://chatgpt.com/plugins/plugin_asdk_app_6ac4a11bbd3481918ec1ccd4e2c2b169).
 - Movies and events with District: add https://mcp-server.district.in/v2/mcp as a custom connector (ChatGPT: Add custom MCP server; Claude: Add custom connector) and sign in.
-- ChatGPT only: trips with ixigo (https://chatgpt.com/plugins/plugin_asdk_app_69cbdba270288191b7815a464959de9f), ConfirmTkt (https://chatgpt.com/plugins/plugin_asdk_app_69e112656e4481918cfc5494a02788a4) and AbhiBus (https://chatgpt.com/plugins/plugin_asdk_app_69abcd7987808191a8d6751b29edd747). Claude can't use these.
-For trips and movies the chat replies with one pick and the provider's booking link. It never books or pays; the member pays on the provider's page.
+- ChatGPT only, travel: install all three in one go, or skip. ixigo covers flights and hotels (https://chatgpt.com/plugins/plugin_asdk_app_69cbdba270288191b7815a464959de9f), AbhiBus covers buses (https://chatgpt.com/plugins/plugin_asdk_app_69abcd7987808191a8d6751b29edd747) and ConfirmTkt covers trains (https://chatgpt.com/plugins/plugin_asdk_app_69e112656e4481918cfc5494a02788a4). Claude can't use these.
+For trips and movies the chat replies with one pick and the provider's booking link. These apps search and compare only; it never books or pays, and the member books and pays on the provider's page.
 
 ## Try it
 From a family member's WhatsApp, send the Family number: I need 2 litres of milk. The total arrives within a few minutes. Reply NO to stop there, or YES to place a real cash-on-delivery order.
