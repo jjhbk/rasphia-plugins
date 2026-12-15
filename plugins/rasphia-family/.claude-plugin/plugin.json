@@ -1,0 +1,29 @@
+{
+  "name": "rasphia-family",
+  "version": "1.2.0",
+  "description": "Family Yara ordering: your family WhatsApps or calls one number and your own ChatGPT or Claude orders meals and groceries on Zomato, Zepto or Swiggy, with one yes from them.",
+  "author": {
+    "name": "Rasphia",
+    "url": "https://www.rasphia.com"
+  },
+  "homepage": "https://www.rasphia.com/family/assistant",
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://www.rasphia.com/family/assistant",
+  "supportUrl": "https://rasphia.com/contact",
+  "privacyPolicyUrl": "https://rasphia.com/privacy",
+  "termsOfServiceUrl": "https://rasphia.com/terms",
+  "license": "Proprietary",
+  "keywords": [
+    "booking",
+    "local services",
+    "india",
+    "appointments",
+    "upi",
+    "family",
+    "groceries",
+    "meals",
+    "zomato",
+    "zepto",
+    "swiggy"
+  ]
+}

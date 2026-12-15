@@ -1,7 +1,7 @@
 {
   "name": "rasphia",
   "description": "Find and book local services and shops in India, manage bookings and orders, and message businesses.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "owner": {
     "name": "Rasphia",
     "url": "https://www.rasphia.com"
@@ -25,6 +25,16 @@
       "category": "productivity",
       "skills": [
         "./skills/rasphia-business"
+      ]
+    },
+    {
+      "name": "rasphia-family",
+      "displayName": "Rasphia Family",
+      "description": "Family Yara ordering: your family WhatsApps or calls one number and your own ChatGPT or Claude orders meals and groceries on Zomato, Zepto or Swiggy, with one yes from them.",
+      "source": "./plugins/rasphia-family",
+      "category": "productivity",
+      "skills": [
+        "./skills/family-yara-ordering"
       ]
     }
   ]

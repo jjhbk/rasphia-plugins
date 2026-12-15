@@ -18,7 +18,7 @@ After they connect, call `account_status` first, then do what they asked. A new 
 - **Listings and prices:** publish_item, update_item, set_hours, business_policies, set_business_policies, import_catalog.
 - **Bookings:** business_bookings, record_booking_outcome, create_booking_quote, reschedule_proposals.
 - **Customers and messages:** business_customers, customer_history, preview_customer_update, send_customer_update, inbox, thread, reply_in_thread, chats, read_chat, send_chat_message.
-- **Payments and refunds:** business_payments, upi_payments_waiting, confirm_upi_payment, payment_ledger, refund_payment, refund_status, razorpay_status.
+- **Payments and refunds:** business_payments, upi_payments_waiting, confirm_upi_payment, payment_ledger, refund_payment, refund_status, razorpay_status, square_status (US).
 - **Phone, WhatsApp and support:** business_phone, set_business_phone, calls, call_summary, whatsapp_conversations, whatsapp_reply, support_overview.
 - **Requests from customers:** open_requests, submit_request_offer, business_custom_requests, quote_custom_request.
 - **Rasphia billing:** billing_status, add_on_prices.
