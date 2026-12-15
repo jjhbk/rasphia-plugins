@@ -17,16 +17,25 @@ Everything happens inside this chat and the person only taps approve. Never send
 
 ## Find the apps in your own directory
 Zomato, Zepto, Swiggy, ixigo, AbhiBus and ConfirmTkt only connect through an app's own directory, not by a raw address (a raw address is refused: "This app can't access Zomato MCP", Zepto 403). So search your own plugin or app marketplace for each of these by name, one at a time, and add each from there so the person only approves:
-1. Zomato (meals)
-2. Zepto (groceries and household)
-3. Swiggy Food (meals, optional)
-4. Swiggy Instamart (groceries and household, optional)
-5. District (movies and events, optional)
-6. ixigo (flights and hotels, optional)
-7. AbhiBus (buses, optional)
-8. ConfirmTkt (trains, optional)
+1. Zomato (meals): ChatGPT https://chatgpt.com/plugins/plugin_asdk_app_6948e510508c8191aa60aa9c5b61fd48
+2. Zepto (groceries and household): ChatGPT https://chatgpt.com/plugins/plugin_asdk_app_6b20c7387aa8819187ee076e285d1ed7
+3. Swiggy Food (meals, optional): ChatGPT https://chatgpt.com/plugins/plugin_asdk_app_6a3de8146ae4819186b6799a5d907074
+4. Swiggy Instamart (groceries and household, optional): ChatGPT https://chatgpt.com/plugins/plugin_asdk_app_6ac4a11bbd3481918ec1ccd4e2c2b169
+5. District (movies and events, optional): ChatGPT https://chatgpt.com/plugins/plugin_asdk_app_6aff36dd2af88191bb6858c4fa120ae3
+6. ixigo (flights and hotels, optional): ChatGPT https://chatgpt.com/plugins/plugin_asdk_app_69cbdba270288191b7815a464959de9f
+7. AbhiBus (buses, optional): ChatGPT https://chatgpt.com/plugins/plugin_asdk_app_69abcd7987808191a8d6751b29edd747
+8. ConfirmTkt (trains, optional): ChatGPT https://chatgpt.com/plugins/plugin_asdk_app_69e112656e4481918cfc5494a02788a4
+Also in ChatGPT, optional: Swiggy Dineout for restaurant tables (https://chatgpt.com/plugins/plugin_asdk_app_6aec7619ccb8819188ada8235b6efe8d).
 Search the exact name first. If a name isn't found and we have its MCP address, connect it with that address as a custom connector instead (the sign-in is the same). The addresses: Zomato https://mcp-server.zomato.com/mcp (it may refuse an unapproved app; if it does, use Swiggy Food), Zepto https://mcp.zepto.co.in/mcp, Swiggy Food https://mcp.swiggy.com/food, Swiggy Instamart https://mcp.swiggy.com/im, District https://mcp-server.district.in/v2/mcp. ixigo, AbhiBus and ConfirmTkt have no address, so if they aren't found say so and move on; don't invent a match. Skip an app already connected. Ask the person which optional ones they want, once, then add them in one go.
 Where each is found: in ChatGPT's plugin directory all eight are listed. In Claude's directory only Zomato is listed (checked 15 Dec 2026): for Zepto, Swiggy Food, Swiggy Instamart and District use Add custom connector with their addresses above, and ixigo, AbhiBus and ConfirmTkt are not available in Claude. Codex has none of the eight (Zomato also refuses unapproved apps). Family Yara itself is added by address until it is listed.
+
+## Guided install, with each link (when you can't press Connect yourself)
+If your directory search finds nothing, or you can't open the plugins page, you can't install an app yourself, and that is fine. Don't say "open the connector settings" or "open these once" without links. Do this instead:
+1. Say once which apps you will walk them through (their Zomato and Zepto first, then any optional ones they pick).
+2. In ONE message, give a numbered list where each line is the app name, what it covers, and its direct link (the ChatGPT links above). Ask them to open each, tap Add, approve the sign-in, and reply "done" or "next" after each, or "done" at the end.
+3. After they reply, call family_assistant_setup again and read which tools appeared. Tell them in one line which apps are now connected and which are not. For any that is missing, send only that app's link again and ask them to retry, one at a time. Do not move on until the shops are connected or they say skip.
+4. Only then start listening. Never tell them an app is connected unless its tools appeared.
+Do not suggest a custom MCP address for Zepto, Swiggy or Zomato: they have listings. Only District (in Claude) and Family Yara (until listed) need an address.
 
 ## Let the app do the connecting
 If you have a tool that searches the plugin or connector directory or shows an install or connect card (for example search plugins or suggest connectors), use it for Family Yara, Zomato, Zepto and the optional apps and show the cards. In ChatGPT, mention the app by name (@Zomato, @Zepto) so it offers a Connect button. Fall back to the links below only when you can't.
@@ -72,7 +81,7 @@ Each kind of request goes to one chat. If another chat already has a kind, switc
 
 ## Optional extras, offered once at the end
 - Swiggy: Food (https://mcp.swiggy.com/food; in ChatGPT https://chatgpt.com/plugins/plugin_asdk_app_6a3de8146ae4819186b6799a5d907074) and Instamart (https://mcp.swiggy.com/im; in ChatGPT https://chatgpt.com/plugins/plugin_asdk_app_6ac4a11bbd3481918ec1ccd4e2c2b169).
-- Movies and events with District: add https://mcp-server.district.in/v2/mcp as a custom connector (ChatGPT: Add custom MCP server; Claude: Add custom connector) and sign in.
+- Movies and events with District: in ChatGPT install it from the directory (https://chatgpt.com/plugins/plugin_asdk_app_6aff36dd2af88191bb6858c4fa120ae3); in Claude add https://mcp-server.district.in/v2/mcp as a custom connector. Sign in on its page with a mobile number.
 - ChatGPT only, travel: install all three in one go, or skip. ixigo covers flights and hotels (https://chatgpt.com/plugins/plugin_asdk_app_69cbdba270288191b7815a464959de9f), AbhiBus covers buses (https://chatgpt.com/plugins/plugin_asdk_app_69abcd7987808191a8d6751b29edd747) and ConfirmTkt covers trains (https://chatgpt.com/plugins/plugin_asdk_app_69e112656e4481918cfc5494a02788a4). Claude can't use these.
 For trips and movies the chat replies with one pick and the provider's booking link. These apps search and compare only; it never books or pays, and the member books and pays on the provider's page.
 
