@@ -1,6 +1,6 @@
 ---
 name: family-yara-ordering
-description: Set up and run Family Yara ordering, so family members can WhatsApp or call Rasphia's Family number for meals, groceries, household items, trips and movies and this assistant handles the request with the person's own shop apps. Use when the person asks to set up Family Yara, Family ordering or Rasphia family requests, or when a Family Yara task fires with a request_id.
+description: Set up and run Family Yara ordering for a family. Use when the person asks to set up Family Yara, Family ordering or Rasphia family requests, or when a Family Yara task fires with a request_id.
 ---
 
 # Set up Family Yara ordering
@@ -9,18 +9,47 @@ Family members WhatsApp or call Rasphia's Family number; you handle the request 
 
 Work out which agent you are and use only that part: Claude Code or Codex (you can run commands), or ChatGPT or Claude (the apps, no terminal).
 
+## Which app is best
+ChatGPT (a Work chat) is the full path: Zomato, Zepto, Swiggy, District, ixigo, AbhiBus and ConfirmTkt are all in its plugin directory, so you can add them as cards or with an @ mention. Claude's directory has only Zomato (Zepto, Swiggy and District are custom connectors there; no travel). Codex has none of Zomato or Zepto, and Zomato refuses unapproved apps. If you are not in ChatGPT, say what will be missing and suggest the person finish the shop and travel steps in a ChatGPT Work chat.
+
+## The rule: the person only approves
+Everything happens inside this chat and the person only taps approve. Never send them to a settings page, a plugin directory or a terminal when a card, a button or a command you can run yourself will do. Only the short list under "Only you can do these" is theirs.
+
+## Find the apps in your own directory
+Zomato, Zepto, Swiggy, ixigo, AbhiBus and ConfirmTkt only connect through an app's own directory, not by a raw address (a raw address is refused: "This app can't access Zomato MCP", Zepto 403). So search your own plugin or app marketplace for each of these by name, one at a time, and add each from there so the person only approves:
+1. Zomato (meals)
+2. Zepto (groceries and household)
+3. Swiggy Food (meals, optional)
+4. Swiggy Instamart (groceries and household, optional)
+5. District (movies and events, optional)
+6. ixigo (flights and hotels, optional)
+7. AbhiBus (buses, optional)
+8. ConfirmTkt (trains, optional)
+Search the exact name first. If a name isn't found and we have its MCP address, connect it with that address as a custom connector instead (the sign-in is the same). The addresses: Zomato https://mcp-server.zomato.com/mcp (it may refuse an unapproved app; if it does, use Swiggy Food), Zepto https://mcp.zepto.co.in/mcp, Swiggy Food https://mcp.swiggy.com/food, Swiggy Instamart https://mcp.swiggy.com/im, District https://mcp-server.district.in/v2/mcp. ixigo, AbhiBus and ConfirmTkt have no address, so if they aren't found say so and move on; don't invent a match. Skip an app already connected. Ask the person which optional ones they want, once, then add them in one go.
+Where each is found: in ChatGPT's plugin directory all eight are listed. In Claude's directory only Zomato is listed (checked 15 Dec 2026): for Zepto, Swiggy Food, Swiggy Instamart and District use Add custom connector with their addresses above, and ixigo, AbhiBus and ConfirmTkt are not available in Claude. Codex has none of the eight (Zomato also refuses unapproved apps). Family Yara itself is added by address until it is listed.
+
+## Let the app do the connecting
+If you have a tool that searches the plugin or connector directory or shows an install or connect card (for example search plugins or suggest connectors), use it for Family Yara, Zomato, Zepto and the optional apps and show the cards. In ChatGPT, mention the app by name (@Zomato, @Zepto) so it offers a Connect button. Fall back to the links below only when you can't.
+
 ## How to run this setup: the fewest steps for the person
 1. Check first. Call family_assistant_setup (app "chatgpt" or "claude", with every connector and tool name you can see). Skip everything already done.
-2. Give the person ONE short message that lists everything left that only they can do (the checklist for their app below), with the links, so they do it all in one go and reply "done". Don't drip the steps out one at a time.
+2. Do everything you can yourself first (cards, @ mentions, commands). Then give the person ONE short message with only what is left of "Only you can do these" below, so they do it in one go and reply "done". Don't drip steps out one at a time.
 3. When they say done, call family_assistant_setup once to check, then do your own steps yourself (listening, or the task prompt) without asking again.
 4. Last, in one line, offer the optional extras (trips, movies, Swiggy). If they say no, you are finished.
-Never ask for passwords, OTPs, card details or a token. You can't add connectors or sign in for them.
+Never ask for passwords, OTPs, card details or a token.
 
 ## If you are Claude Code or Codex (you can run commands)
-Install the plugin yourself, then use the checklist for Claude below for what is left.
-- Claude Code: run claude plugin marketplace add jjhbk/rasphia-plugins, then claude plugin install rasphia-family@rasphia. It adds the Family Yara, Zomato, Zepto, Swiggy and District servers and this guide as a skill, so don't also run claude mcp add.
+The person should never have to type a command or look for a plugin. You run every command yourself and tell them only what to approve.
+- Claude Code: run claude plugin marketplace add jjhbk/rasphia-plugins, then claude plugin install rasphia-family@rasphia. It adds the Family Yara and District servers and this guide as a skill, so don't also run claude mcp add.
 - Codex: run codex plugin marketplace add https://github.com/jjhbk/rasphia-plugins.git, then codex plugin add rasphia-family@rasphia.
-User step: ask them to run /reload-plugins (Claude Code) and sign in to each server with /mcp (Codex: codex mcp login rasphia-family), then say "done".
+- Sign-ins: in Codex, run codex mcp login yourself for rasphia-family, then zomato, then zepto, then any optional ones, one at a time, telling the person before each to expect a browser window to approve. In Claude Code only the person can type slash commands, so give them exactly two things, in one message: /reload-plugins, then /mcp to sign in to each server, and ask them to say "done".
+
+## Only you can do these
+These can't be done from a chat, so ask for them in one message and nothing else:
+- Sign in on each shop when its card or Connect button appears: tap it and approve with your phone number (Zomato, Zepto, and Swiggy if wanted).
+- Until Family Yara is in the app's directory: add it once as a custom connector (address and steps below).
+- Claude only: create the scheduled task and its trigger, and paste the trigger's address and token on the dashboard (steps below).
+- Claude Code only: type /reload-plugins, then /mcp to sign in.
 
 ## Their checklist: ChatGPT
 1. Add the connector once: https://chatgpt.com/plugins, Add custom MCP server, OAuth, https://www.rasphia.com/mcp/family, sign in with their Family dashboard account and allow it. (If you can already see Family Yara tools, it's done.)
@@ -28,12 +57,15 @@ User step: ask them to run /reload-plugins (Claude Code) and sign in to each ser
 3. Tap Connect and sign in with their phone number on Zomato (meals) and Zepto (groceries and household). Each needs a saved address labelled Home or a default address.
 Then you: ask "Shall I start listening here for your family's requests?" On yes, subscribe this chat to the Family Yara event family.request.updated for the categories the setup tool names.
 
-## Their checklist: Claude
+## Their checklist: Claude (the app)
 1. Add the connector once: https://claude.ai/settings/connectors, Add custom connector, https://www.rasphia.com/mcp/family, sign in with their Family dashboard account and allow it.
-2. On the same page, connect and sign in with their phone number on Zomato (https://mcp-server.zomato.com/mcp) and Zepto (https://mcp.zepto.co.in/mcp). Each needs a saved address labelled Home or a default address.
+2. On the same page, connect Zomato from the directory (not a custom address). Zepto is not in Claude's directory: Add custom connector with https://mcp.zepto.co.in/mcp. Sign in to each with their phone number. Each needs a saved address labelled Home or a default address.
 3. At https://claude.ai/code, create a scheduled task named "Family Yara requests" with the Family Yara connector and those shops attached. You give them its instructions in one copyable block (the task prompt from family_assistant_setup). Then add an API trigger to the task: Claude shows an address (a long link like https://api.anthropic.com/v1/claude_code/routines/…/fire, the doorbell that starts the task) and a token (a secret key shown only once), so copy both before leaving that page.
 4. Paste the address and token on https://www.rasphia.com/family/dashboard, under Your assistant, Connect a Claude task, never in this chat. Rasphia keeps the token only to start the task. If it is lost, make a new trigger.
 Then you: check with family_assistant_status.
+
+## If Zomato says "This app can't access Zomato MCP"
+Zomato only lets approved apps connect. Don't retry a custom address: use the Zomato app from the ChatGPT or Claude directory, or connect Swiggy Food instead, which covers meals too. Zepto and Swiggy Instamart cover groceries and household.
 
 ## Which chat handles what
 Each kind of request goes to one chat. If another chat already has a kind, switch it on for this one and off for that one, on https://www.rasphia.com/family/dashboard.
@@ -50,9 +82,9 @@ When the person says done, call family_assistant_status (and family_assistant_se
 ## Report the result
 End with a short box and report only what you verified: ✓ done, ⚠ needs the person, ✗ failed.
 ┌─ Family Yara setup ─────────────────────────────┐
-│  ✓ Family Yara connected                        │
-│  ✓ Zomato / Zepto connected                     │
-│  ⚠ Listening: say yes to start (or ✓ listening) │
+│  ✓/⚠/✗ Family Yara connected                    │
+│  ✓/⚠/✗ Zomato and Zepto connected               │
+│  ✓/⚠/✗ Listening for family requests            │
 │  ⚠ Optional: Swiggy, trips, movies              │
 └─────────────────────────────────────────────────┘
 

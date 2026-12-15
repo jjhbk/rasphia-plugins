@@ -4,22 +4,6 @@
       "type": "http",
       "url": "https://www.rasphia.com/mcp/family"
     },
-    "zomato": {
-      "type": "http",
-      "url": "https://mcp-server.zomato.com/mcp"
-    },
-    "zepto": {
-      "type": "http",
-      "url": "https://mcp.zepto.co.in/mcp"
-    },
-    "swiggy-food": {
-      "type": "http",
-      "url": "https://mcp.swiggy.com/food"
-    },
-    "swiggy-instamart": {
-      "type": "http",
-      "url": "https://mcp.swiggy.com/im"
-    },
     "district": {
       "type": "http",
       "url": "https://mcp-server.district.in/v2/mcp"

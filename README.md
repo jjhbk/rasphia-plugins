@@ -28,7 +28,7 @@ Instructions for agents: https://merchants.rasphia.com/agent-setup.md
 
 ## Families (Rasphia Family)
 
-Your family WhatsApps or calls one number and your own assistant orders meals and groceries, with one yes from them. One install adds the Family Yara connector, Zomato, Zepto and Swiggy; you sign in to each, then say "Set up Family Yara ordering for my family."
+Your family WhatsApps or calls one number and your own assistant orders meals and groceries, with one yes from them. One install adds the Family Yara and District connectors; your assistant then finds Zomato, Zepto and Swiggy in its own directory and you approve each. Then say "Set up Family Yara ordering for my family."
 
     claude plugin install rasphia-family@rasphia
     codex plugin add rasphia-family@rasphia
