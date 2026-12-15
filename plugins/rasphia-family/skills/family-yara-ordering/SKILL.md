@@ -41,7 +41,7 @@ Do not suggest a custom MCP address for Zepto, Swiggy or Zomato: they have listi
 If you have a tool that searches the plugin or connector directory or shows an install or connect card (for example search plugins or suggest connectors), use it for Family Yara, Zomato, Zepto and the optional apps and show the cards. In ChatGPT, mention the app by name (@Zomato, @Zepto) so it offers a Connect button. Fall back to the links below only when you can't.
 
 ## How to run this setup: the fewest steps for the person
-1. Check first. Call family_assistant_setup (app "chatgpt" or "claude", with every connector and tool name you can see). Skip everything already done.
+1. Check first. List every app and connector you can see in this chat by name and say it to the person in one line ("I can see Zomato, Zepto and District"). Then call family_assistant_setup (app "chatgpt" or "claude") with exactly that list. It answers with recognised_apps, what it understood from your list; say anything it missed, and skip everything already done.
 2. Do everything you can yourself first (cards, @ mentions, commands). Then give the person ONE short message with only what is left of "Only you can do these" below, so they do it in one go and reply "done". Don't drip steps out one at a time.
 3. When they say done, call family_assistant_setup once to check, then do your own steps yourself (listening, or the task prompt) without asking again.
 4. Last, in one line, offer the optional extras (trips, movies, Swiggy). If they say no, you are finished.
@@ -75,6 +75,9 @@ Then you: check with family_assistant_status.
 
 ## If Zomato says "This app can't access Zomato MCP"
 Zomato only lets approved apps connect. Don't retry a custom address: use the Zomato app from the ChatGPT or Claude directory, or connect Swiggy Food instead, which covers meals too. Zepto and Swiggy Instamart cover groceries and household.
+
+## If subscribing to family requests returns 404 or "unavailable" (ChatGPT)
+That answer comes from ChatGPT, not from Family Yara: nothing reached our server. ChatGPT only offers event subscriptions inside a Work chat (on the web a new Work chat; in the desktop app Work, then Cloud), and not in every workspace yet. Tell the person plainly: the connection and sign-in are fine, only this chat can't listen. Ask them to open a new Work chat, say "Set up Family Yara ordering" again, and approve once more if asked. If it still returns 404, say that ChatGPT hasn't turned on event subscriptions for this account yet, and give them the two ways to keep going: Claude's scheduled task (it needs no subscription), or leave Family Yara's own ordering on for the kinds of request this chat can't take. Don't retry the subscription more than twice.
 
 ## Which chat handles what
 Each kind of request goes to one chat. If another chat already has a kind, switch it on for this one and off for that one, on https://www.rasphia.com/family/dashboard.
